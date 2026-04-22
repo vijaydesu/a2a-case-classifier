@@ -1,0 +1,46 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[hook] Bash command about to run — ensure no secrets are echoed'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /Users/vijaydesu/salesforcea2a/a2a-case-classifier && python -c \"import ast, sys; [ast.parse(open(f).read()) for f in sys.argv[1:] if f.endswith('.py')]\" \"$CLAUDE_TOOL_RESULT_FILE\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[a2a-classifier] Session complete. Run: pytest tests/ -v'"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pytest:*)",
+      "Bash(uvicorn:*)",
+      "Bash(pip:*)",
+      "Bash(python:*)",
+      "Bash(ruff:*)",
+      "Bash(mypy:*)"
+    ]
+  }
+}
